@@ -1,0 +1,5 @@
+{
+  "name": "review-suite",
+  "version": "0.4.0",
+  "description": "PILOT. Language-agnostic review suite: a coordinator plus six reviewers for access, business logic, race conditions, failures, data and operations, driven by each project's own business rules. Writes a report with code proof and a step-by-step fix guide, as Markdown and PDF."
+}
