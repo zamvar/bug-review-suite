@@ -6,7 +6,7 @@ ROOT = Path(__file__).parent
 ORDER = ["review-suite/SKILL.md", "access-review/SKILL.md", "logic-review/SKILL.md", "race-condition-review/SKILL.md",
          "race-condition-review/references/mobile.md", "race-condition-review/references/fixes.md",
          "race-condition-review/references/testing.md", "failure-review/SKILL.md", "data-review/SKILL.md",
-         "operations-review/SKILL.md", "review-suite/references/rules-template.md",
+         "operations-review/SKILL.md", "contract-review/SKILL.md", "review-suite/references/rules-template.md",
          "review-suite/references/report-format.md", "review-suite/references/fix-guide-format.md"]
 INTRO = """# Review suite, single file
 

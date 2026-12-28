@@ -28,6 +28,7 @@ Then the proof, as a line of its own and not a list item, in the format below.
 | failure-review | Error handling; Integration |
 | data-review | Injection; Data exposure |
 | operations-review | Resource use; Configuration and dependencies |
+| contract-review | Integration, or the class that names the harm |
 
 If two classes fit, use the one that names the harm: a response that shows hidden fields
 is Data exposure, and a record that the wrong person can open is Access control.
@@ -50,7 +51,8 @@ correct check exists elsewhere, add it as a contrast. Quote 1 to 20 lines in eac
 - Copy the lines from the file. Never write code or line numbers from memory.
 - `scripts/proof.py show` makes a block. `scripts/proof.py check` compares every block
   with the source.
-- Give the commit that was reviewed at the start of the report. Without Git, give the
+- Give the commit of each project at the start of the report. Write paths from the top
+  folder, such as `web/routes/api.php:20`. Without Git, give the
   date and the version or a hash of the files.
 - Replace a secret or real personal data with `[masked]`. Do not open credential files.
 - If the proof is that something is absent, quote the place where it must be, and say
@@ -62,6 +64,7 @@ Then, briefly:
 - **Checked and found safe:** path and what protects it
 - **Reviewers used:** which ran, which were skipped, and why
 - **Not reviewed:** what and why
+- **API calls:** when contract-review ran, its table of calls and the totals
 - **Also noticed:** smaller leads, open questions, and problems outside the 13 classes
 
 | Severity | Meaning |

@@ -7,7 +7,7 @@ They work with any programming language, and with any capable LLM. They are Mark
 instructions plus three small Python scripts that need no packages. This is not an
 automatic scanner: the LLM reads your code and does the review.
 
-> **Status: pilot (0.4.0).** Expect some missed bugs and some false alarms.
+> **Status: pilot (0.5.0).** Expect some missed bugs and some false alarms.
 
 ## Contents
 - [What it checks](#what-it-checks)
@@ -29,15 +29,37 @@ automatic scanner: the LLM reads your code and does the review.
 | `failure-review` | Error handling; integration | A payment times out, the order is cancelled, but the customer was charged |
 | `data-review` | Injection; data exposure | A search field reaches the database as a command |
 | `operations-review` | Resource use; configuration and dependencies | An admin list loads every order, with extra queries for each row |
+| `contract-review` | Integration between the client and the backend | The app sends a price of 367.5, but the server accepts only whole numbers |
 
 `review-suite` is the coordinator. It maps the important flows across the backend, web
 and mobile code, runs the reviewers that apply, merges duplicates and ranks the results.
 
+`contract-review` lists **every** API call of each client and compares it with the backend route
+that answers it: address, login, fields, types, limits, errors and reply. The other reviewers
+follow only the important flows.
+
 ## Quick start
+
+### Put related projects in one folder
+
+**Recommended:** run the review from the folder that holds all the projects of one product.
+Then the reviewers can follow a problem from the app to the backend.
+
+```text
+shop/                  run it here
+├── app/               for example Flutter
+├── web/               backend and dashboard
+├── review/rules.md    one set of business rules
+└── .claude/skills/    the skills
+```
+
+The projects can be separate Git repositories. The top folder does not have to be one. Check
+out the version you want to review in each project, for example the version in production.
+One project or a monorepo works too: use its own folder as the top folder.
 
 ### Claude Code
 
-Run these in the folder of the project you want to review:
+Run these in the top folder:
 
 ```bash
 git clone https://github.com/zamvar/bug-review-suite.git /tmp/bug-review-suite
@@ -51,7 +73,7 @@ mkdir -p .claude/skills && cp -r /tmp/bug-review-suite/skills/* .claude/skills/
 mkdir -p review && [ -e review/rules.md ] || cp .claude/skills/review-suite/references/rules-template.md review/rules.md
 ```
 
-Fill in `review/rules.md`, start Claude Code in the project, and type `/review-suite`.
+Fill in `review/rules.md`, start Claude Code in the top folder, and type `/review-suite`.
 
 ### Other tools
 
@@ -73,7 +95,8 @@ It reviews your current changes unless you ask for more.
 | You want | Ask |
 |---|---|
 | A check of your current changes | `/review-suite` |
-| The whole repository | `/review-suite do a full audit` |
+| Everything in the folder | `/review-suite do a full audit of all projects` |
+| Only the match between app and backend | `/contract-review compare every API call of app with web` |
 | One feature | `/review-suite review the checkout flow, from the app to the database` |
 | One kind of bug | `/race-condition-review review the booking code` |
 | The report without the fix guide | `/review-suite report only` |
@@ -169,7 +192,8 @@ skills/
 ├── race-condition-review/   also has mobile, fixes and testing references
 ├── failure-review/
 ├── data-review/
-└── operations-review/
+├── operations-review/
+└── contract-review/
 ```
 
 To add a reviewer, create a folder with a `SKILL.md`, add it to the table in
